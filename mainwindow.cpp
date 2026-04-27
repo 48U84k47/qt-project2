@@ -1,14 +1,83 @@
 #include "mainwindow.h"
-#include "ui_mainwindow.h"
-
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+#include"poswidget.h"
+#include"loginwindow.h"
+#include<QHBoxLayout>
+#include<QLabel>
+#include<QApplication>
+#include<QMessageBox>
+MainWindow::MainWindow(const User &user,QWidget*parent)
+    :QMainWindow(parent),m_user(user)
 {
-    ui->setupUi(this);
+    setWindowTitle("Resto POS-"+user.username);
+    setMinimumSize(1100,680);
+    resize(1280,750);
+    setupUI();
 }
+void MainWindow::setupUI(){
+    QWidget*central=new QWidget;
+    setCentralWidget(central);
+    QHBoxLayout *Layout=new QHBoxLayout(central);
+    Layout->setContentsMargins(0,0,0,0);
+    Layout->setSpacing(0);
 
-MainWindow::~MainWindow()
-{
-    delete ui;
+    m_sidebar=new sidebar(m_user);
+    m_stack=new QStackWidget;
+
+
+
+
+    m_stack->addWidget(new POSWidget(m_user));
+    m_stack->addWidget(makePlaceholder("Orders","☰"));
+    m_stack->addWidget(makePlaceholder("Tables","⊡"));
+    m_stack->addWidget(makePlaceholder("Delivery,"➤"));
+    m_stack->addWidget(makePlaceholder("Menu Items","✦"));
+    m_stack->addWidget(makePlaceholder("Biling","Rs."));
+    m_stack->addWidget(makePlaceholder("Reports","▲"));
+
+    m_stack->setCurrentIndex(0);
+    Layout->addWidget(m_sidebar);
+    Layout->addWidget(m_stack,1);
+    connect (m_sidebar,&Sidebar::pageChanged, this,&MainWindow::onPageChanged);
+    connect(m_sidebar,&Sidebar::LogoutRequested,this,&MainWindow::onLogout);
+
+}
+void MainWindow::onPageChanged(int index){
+    m_stack->setCurrentIndex(index);
+}
+void MainWindow::onLogout(){
+    auto reply=QMessageBox::question(this,"logout","Are you sure you want to logout?",
+     QMessageBox::Yes|QMessageBox::No);
+    if(reply!=QMessageBox::Yes)return;
+    LoginWindow*Login=new LoginWindow;
+    if(login->exec()==QDialog::Accepted){
+        MainWindow *w=new MainWindow(login->loggedInUser());
+        w->show();
+    }
+    delete login;
+    close();
+}
+QWidget*MainWindow::makePlaceholder(const QString &title,const QString &icon){
+    QWidget *w=new QWidget;
+    w->setStyleSheet("background:#F8FAFC;");
+    QVBoxLayout *l=new QVBoxLayout(w);
+    l->setAlignment(Qt::AlignCenter);
+
+    QLabel*ico=new QLabel(icon);
+    ico->setAlignment(Qt::AlignCenter);
+    ico->setStyleSheet("font-size: 48px; color: #D1D5DB;");
+
+
+    QLabel *lbl=new QLabel(title);
+    lbl->setAlignment(Qt::AlignCenter);
+    lbl->setStyleSheet("font-size: 22px; font-weight: bold; color: #9CA3AF;");
+
+
+    QLabel *sub=new QLabel("This module is coming soon.\nWill be built in the next phase.");
+    setAlignment(Qt::AlignCenter);
+    setStyleSheet("font-size: 13px; color: #C4C9D4;");
+    l->addWidget(ico);
+    l->addSpacing(8);
+    l->addWidget(lbl);
+    l->addWidget(sub);
+    return w;
 }

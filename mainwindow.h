@@ -1,23 +1,23 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
-
+#pragma once
 #include <QMainWindow>
+#include <QStackedWidget>
+#include "sidebar.h"
+#include "models.h"
 
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
-QT_END_NAMESPACE
-
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
-
 public:
-    MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
+    explicit MainWindow(const User &user, QWidget *parent = nullptr);
+
+private slots:
+    void onPageChanged(int index);
+    void onLogout();
 
 private:
-    Ui::MainWindow *ui;
+    User           m_user;
+    Sidebar       *m_sidebar;
+    QStackedWidget *m_stack;
+
+    void setupUI();
+    QWidget* makePlaceholder(const QString &title, const QString &icon);
 };
-#endif // MAINWINDOW_H

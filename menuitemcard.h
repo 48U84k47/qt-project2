@@ -1,0 +1,4 @@
+#ifndef MENUITEMCARD_H
+#define MENUITEMCARD_H
+
+#endif // MENUITEMCARD_H
