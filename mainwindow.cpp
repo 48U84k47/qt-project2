@@ -5,18 +5,21 @@
 #include<QLabel>
 #include<QApplication>
 #include<QMessageBox>
+
 MainWindow::MainWindow(const User &user,QWidget*parent)
-    :QMainWindow(parent),m_user(user)
+    :QMainWindow(parent), m_user(user)
 {
-    setWindowTitle("Resto POS-"+user.username);
+    setWindowTitle("Resto POS-" + user.username);
     setMinimumSize(1100,680);
     resize(1280,750);
     setupUI();
 }
+
 void MainWindow::setupUI(){
-    QWidget*central=new QWidget;
+    QWidget *central = new QWidget;
     setCentralWidget(central);
-    QHBoxLayout *Layout=new QHBoxLayout(central);
+
+    QHBoxLayout *Layout = new QHBoxLayout(central);
     Layout->setContentsMargins(0,0,0,0);
     Layout->setSpacing(0);
 
@@ -27,16 +30,18 @@ void MainWindow::setupUI(){
 
 
     m_stack->addWidget(new POSWidget(m_user));
-    m_stack->addWidget(makePlaceholder("Orders","☰"));
-    m_stack->addWidget(makePlaceholder("Tables","⊡"));
-    m_stack->addWidget(makePlaceholder("Delivery,"➤"));
-    m_stack->addWidget(makePlaceholder("Menu Items","✦"));
-    m_stack->addWidget(makePlaceholder("Biling","Rs."));
-    m_stack->addWidget(makePlaceholder("Reports","▲"));
+    m_stack->addWidget(makePlaceholder("Orders",     "☰"));
+    m_stack->addWidget(makePlaceholder("Tables",     "⊡"));
+    m_stack->addWidget(makePlaceholder("Delivery",   "➤"));
+    m_stack->addWidget(makePlaceholder("Menu Items", "✦"));
+    m_stack->addWidget(makePlaceholder("Biling",     "Rs."));
+    m_stack->addWidget(makePlaceholder("Reports",    "▲"));
 
     m_stack->setCurrentIndex(0);
+
     Layout->addWidget(m_sidebar);
     Layout->addWidget(m_stack,1);
+
     connect (m_sidebar,&Sidebar::pageChanged, this,&MainWindow::onPageChanged);
     connect(m_sidebar,&Sidebar::LogoutRequested,this,&MainWindow::onLogout);
 
@@ -48,6 +53,7 @@ void MainWindow::onLogout(){
     auto reply=QMessageBox::question(this,"logout","Are you sure you want to logout?",
      QMessageBox::Yes|QMessageBox::No);
     if(reply!=QMessageBox::Yes)return;
+
     LoginWindow*Login=new LoginWindow;
     if(login->exec()==QDialog::Accepted){
         MainWindow *w=new MainWindow(login->loggedInUser());
