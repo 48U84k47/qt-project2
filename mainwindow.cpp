@@ -3,6 +3,7 @@
 #include"loginwindow.h"
 #include<QHBoxLayout>
 #include<QLabel>
+#include<QVBoxLayout>
 #include<QApplication>
 #include<QMessageBox>
 
@@ -26,16 +27,21 @@ void MainWindow::setupUI(){
     m_sidebar=new sidebar(m_user);
     m_stack=new QStackWidget;
 
-
-
-
+    //Pages - index must match sidebar nav order
     m_stack->addWidget(new POSWidget(m_user));
+    //0:POS
     m_stack->addWidget(makePlaceholder("Orders",     "☰"));
+    //1:POS
     m_stack->addWidget(makePlaceholder("Tables",     "⊡"));
+    //2:POS
     m_stack->addWidget(makePlaceholder("Delivery",   "➤"));
+    //3:POS
     m_stack->addWidget(makePlaceholder("Menu Items", "✦"));
+    //4:POS
     m_stack->addWidget(makePlaceholder("Biling",     "Rs."));
+    //5:POS
     m_stack->addWidget(makePlaceholder("Reports",    "▲"));
+    //6:POS
 
     m_stack->setCurrentIndex(0);
 
@@ -43,9 +49,11 @@ void MainWindow::setupUI(){
     Layout->addWidget(m_stack,1);
 
     connect (m_sidebar,&Sidebar::pageChanged, this,&MainWindow::onPageChanged);
+
     connect(m_sidebar,&Sidebar::LogoutRequested,this,&MainWindow::onLogout);
 
 }
+
 void MainWindow::onPageChanged(int index){
     m_stack->setCurrentIndex(index);
 }
@@ -62,6 +70,7 @@ void MainWindow::onLogout(){
     delete login;
     close();
 }
+
 QWidget*MainWindow::makePlaceholder(const QString &title,const QString &icon){
     QWidget *w=new QWidget;
     w->setStyleSheet("background:#F8FAFC;");
@@ -81,6 +90,7 @@ QWidget*MainWindow::makePlaceholder(const QString &title,const QString &icon){
     QLabel *sub=new QLabel("This module is coming soon.\nWill be built in the next phase.");
     setAlignment(Qt::AlignCenter);
     setStyleSheet("font-size: 13px; color: #C4C9D4;");
+
     l->addWidget(ico);
     l->addSpacing(8);
     l->addWidget(lbl);
