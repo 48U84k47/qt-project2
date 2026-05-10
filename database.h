@@ -8,7 +8,7 @@
 
 class Database {
 public:
-    static Database& instanse();
+    static Database& instance();
     bool connect();
     void createTables();
 
@@ -27,7 +27,7 @@ public:
 
     //Billing
     bool createBill(int orderId, double subtotal, double taxPct,
-                    double discount, const QString &paymentMetthod);
+                    double discount, const QString &paymentMethod);
 
 private:
     Database() = default;

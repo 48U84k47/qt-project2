@@ -1,5 +1,6 @@
 #include "sidebar.h"
 #include <QFrame>
+#include <QStyle>
 #include <QScrollArea>
 
 Sidebar::Sidebar(const User &user, QWidget *parent) : QWidget(parent) {

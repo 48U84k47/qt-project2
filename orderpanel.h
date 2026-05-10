@@ -9,14 +9,14 @@
 class OrderPanel : public QWidget {
     Q_OBJECT
 public:
-    explicit OrderPanel(QWIdget *parent = nullptr);
+    explicit OrderPanel(QWidget* parent = nullptr);
     void addItem(const MenuItem &item);
     void clearOrder();
     QList<OrderItem> currentItem() const { return m_items; }
     double total() const;
 
 signals:
-    void checkoutRequested(QList<OrederItem> items, double total);
+    void checkoutRequested(QList<OrderItem> items, double total);
 
 private:
     QList<OrderItem> m_items;
@@ -28,5 +28,5 @@ private:
 
     void setupUI();
     void refreshList();
-    void updateToals();
+    void updateTotals();
 };

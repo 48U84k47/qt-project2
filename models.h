@@ -17,9 +17,9 @@ struct MenuItem {
 };
 
 struct OrderItem {
-    int menuItenId = 0;
+    int menuItemId = 0;
     QString name;
-    double nitPrice = 0.0;
+    double unitPrice = 0.0;
     int quantity = 1;
     double subtotal() const { return unitPrice * quantity; }
 };

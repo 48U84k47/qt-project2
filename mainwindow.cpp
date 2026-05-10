@@ -3,6 +3,7 @@
 #include"loginwindow.h"
 #include<QHBoxLayout>
 #include<QLabel>
+#include<QLayout>
 #include<QVBoxLayout>
 #include<QApplication>
 #include<QMessageBox>
@@ -24,8 +25,8 @@ void MainWindow::setupUI(){
     Layout->setContentsMargins(0,0,0,0);
     Layout->setSpacing(0);
 
-    m_sidebar=new sidebar(m_user);
-    m_stack=new QStackWidget;
+    m_sidebar= new Sidebar(m_user);
+    m_stack= new QStackedWidget;
 
     //Pages - index must match sidebar nav order
     m_stack->addWidget(new POSWidget(m_user));
@@ -50,7 +51,7 @@ void MainWindow::setupUI(){
 
     connect (m_sidebar,&Sidebar::pageChanged, this,&MainWindow::onPageChanged);
 
-    connect(m_sidebar,&Sidebar::LogoutRequested,this,&MainWindow::onLogout);
+    connect(m_sidebar,&Sidebar::logoutRequested,this,&MainWindow::onLogout);
 
 }
 
@@ -63,11 +64,11 @@ void MainWindow::onLogout(){
     if(reply!=QMessageBox::Yes)return;
 
     LoginWindow*Login=new LoginWindow;
-    if(login->exec()==QDialog::Accepted){
-        MainWindow *w=new MainWindow(login->loggedInUser());
+    if(Login->exec()==QDialog::Accepted){
+        MainWindow *w=new MainWindow(Login->loggedInUser());
         w->show();
     }
-    delete login;
+    delete Login;
     close();
 }
 
@@ -88,7 +89,7 @@ QWidget*MainWindow::makePlaceholder(const QString &title,const QString &icon){
 
 
     QLabel *sub=new QLabel("This module is coming soon.\nWill be built in the next phase.");
-    setAlignment(Qt::AlignCenter);
+    sub->setAlignment(Qt::AlignCenter);
     setStyleSheet("font-size: 13px; color: #C4C9D4;");
 
     l->addWidget(ico);

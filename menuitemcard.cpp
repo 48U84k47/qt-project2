@@ -3,10 +3,10 @@
 
 MenuItemCard::MenuItemCard(const MenuItem &item, QWidget *parent): QFrame(parent), m_item(item)
 {
-    setObjectName("MenuItem");
-    setFixedSize(160, 170);
+    setObjectName("MenuItemCard");
+    setFixedSize(160, 180);
     setCursor(Qt::PointingHandCursor);
-    setStyle(R"(
+    setStyleSheet(R"(
         #MenuItemCard {
             background: white;
             border: 1px solid #E5E7EB;
@@ -87,6 +87,4 @@ MenuItemCard::MenuItemCard(const MenuItem &item, QWidget *parent): QFrame(parent
     connect(addBtn, &QPushButton::clicked, this, [this]() {
         emit addToOrder(m_item);
     });
-}
-
 }
